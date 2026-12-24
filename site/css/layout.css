@@ -61,13 +61,32 @@
 	z-index: 1;
 	left: 0;
 	bottom: 0;
-	max-width: 760px;
+	max-width: 960px;
 	width: calc(100% - 30px);
 	margin: 40px auto 0;
 	padding: 35px 25px;
 	border-radius: 30px;
 	background: var(--mc-7);
 }
+
+/* Project cards: a screenshot on top, name and one line under it. The whole card is the link */
+.work-card {
+	display: block;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 20px;
+	background: #fff;
+	text-align: left;
+	text-decoration: none;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	transition: transform 0.2s;
+}
+.work-card:hover, .work-card:focus-visible { transform: translateY(-3px); }
+.work-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.work-card-body { padding: 18px 20px 20px; }
+.work-card-body .h1-l { margin-bottom: 6px; }
+.work-shot { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+@media (prefers-reduced-motion: reduce) { .work-card { transition: none; } .work-card:hover { transform: none; } }
 
 .index-body { padding: 70px 25px 40px; }
 .index2 { left: 0; max-width: 86%; min-height: 0; margin: auto; }
