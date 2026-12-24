@@ -1,0 +1,164 @@
+/* Layout refresh, December 2026. Loads after every other stylesheet.
+   Uses only the colors in color.css and the fonts and sizes in main.css.
+   Delete this file's <link> from a page to go back to the old layout. */
+
+/* Heading for pale panels. Same as h1-n, in the palette purple so it can be read. */
+.h1-d {
+	color: var(--sc-4);
+	font-size: var(--h1);
+	font-family: 'Ubuntu', sans-serif;
+	font-weight: 400;
+}
+
+/* Light panel for text that sits on the gradient */
+.text-panel {
+	border-radius: 15px;
+	padding: 25px;
+	background-color: var(--lg-7);
+}
+
+/* ---------- Home ---------- */
+#index1 { position: relative; margin: 0 -12px; }
+
+.parallelogram {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+}
+
+.parallelogram .hero-textbox {
+	top: 0;
+	max-width: 420px;
+}
+
+.hero-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+	justify-content: center;
+}
+
+.hero-buttons button { margin: 0; }
+
+.hero-art {
+	height: 440px;
+	background-image: url('/site/images/baaa/BAAA2.webp'), url('/site/images/baaa/BAAA1.webp');
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+#index1 .bottom-box {
+	position: relative;
+	left: 0;
+	bottom: 0;
+	padding: 40px 15px;
+}
+
+.index-body { padding: 70px 25px 40px; }
+.index2 { left: 0; max-width: 86%; min-height: 0; margin: auto; }
+#index3 { min-height: 0; }
+.image-block-1 { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1; margin: auto; }
+
+.step-number {
+	width: 60px;
+	height: 60px;
+	line-height: 60px;
+	margin: 0 auto 15px;
+	border-radius: 50%;
+	background-color: var(--sc-4);
+	color: var(--lg-7);
+	font-family: 'Ubuntu', sans-serif;
+	font-size: var(--h2);
+}
+
+/* ---------- Service and package cards ---------- */
+.web-products-1 {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.web-products-top-1 {
+	height: 270px;
+	flex-shrink: 0;
+}
+
+.web-products-top-1 > h2,
+.web-products-top-1 > p { position: relative; z-index: 1; }
+
+.web-products-1 > button { margin: auto auto 20px; }
+
+.aiCard {
+	position: absolute;
+	z-index: 0;
+	inset: 15% 0 0 -15%;
+	opacity: .2;
+	background: url('/site/images/baaa/BAAA2.webp') center / contain no-repeat;
+}
+
+/* ---------- Hosting ---------- */
+.body-hosting { padding-top: 0; min-height: 0; margin-bottom: 50px; }
+.domain-and-email-management,
+.performance-and-security,
+.website-maintenance { padding: 35px 15px; }
+.body-hosting .row { align-items: center; }
+.hosting-text-section { margin: 15px 0; padding: 25px; border-radius: 15px; background-color: var(--lg-7); }
+.img-hosting { max-width: 100%; width: 480px; }
+.hosting-plans-card {
+	height: 100%;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg-7);
+}
+.hosting-plans-card > button { margin: auto auto 10px; }
+
+/* ---------- Applications, AI and web development ---------- */
+.index-body.even { border-radius: 30px; }
+.web-dev-hero { top: 0; margin-bottom: 30px; }
+.ps-hero { min-height: 0; padding: 25px 0; }
+.image-block-webDev { position: relative; left: 0; height: auto; width: 100%; margin: auto; }
+.hero-baaa { min-height: 0; align-items: center; }
+.SAAS-in-a-box { height: 380px; }
+.block-baaa { padding-top: 60px; min-height: 0; align-items: center; }
+.Saas-tools, .automation-tools, .looking-for-saas-tools { left: 0; max-width: 100%; object-fit: contain; }
+.need-automation-block { left: 0; margin: 30px auto; }
+.bsa-content-block { padding: 15px 60px 70px; }
+.image-block-webDev { max-width: 60%; object-fit: contain; }
+.col-12 > .image-block-1, .col-12 > img { display: block; margin-left: auto; margin-right: auto; }
+
+.ai-card {
+	height: 100%;
+	padding: 25px;
+	border-radius: 30px;
+	border: 1px solid var(--mc-4);
+	background-color: var(--bg-7);
+}
+
+@media (max-width: 1199px) {
+	/* not enough room for the circle beside the artwork, so it becomes a rounded panel */
+	.parallelogram { top: 0; left: 0; margin: auto; width: 100%; aspect-ratio: auto; border-radius: 30px; padding: 35px 20px; }
+}
+
+@media (max-width: 1024px) {
+	.hero-art { height: 280px; }
+	.index2 { max-width: 100%; }
+	.index-body { top: 0; padding: 35px 15px; margin-bottom: 40px; }
+	.bsa-content-block { padding: 15px 15px 40px; }
+	.circleHolder { position: absolute; top: auto; bottom: 5%; }
+}
+
+@media (max-width: 767px) {
+	.image-block-webDev { max-width: 100%; }
+	.web-products-top-1 { height: 250px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.up-slide, .left-slide, .right-slide { transform: none; transition: none; }
+}

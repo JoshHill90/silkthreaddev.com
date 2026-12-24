@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&family=Ubuntu:wght@300;400;700&display=swap');
+
+:root {
+  --body-color: var(--bg-7);
+  --text-color: var(--bg-1);
+  --h1: 36px;
+  --h2: 25px;
+  --p: 14px;
+  --np: 36px;
+}
+
+
+.p-p {
+  color: var(--text-color);
+  font-size: var(--p);
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 400;
+  padding: 0;
+  font-style: normal;
+}
+
+.p-b {
+  color: var(--sc-3);
+  font-size: var(--p);
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  padding: 0;
+  font-style: bold;
+}
+
+.p-l {
+  color: var(--bg-1);
+  font-size: var(--p);
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 300;
+  font-style: light;
+  text-decoration: none;
+}
+
+.p-t {
+  color: var(--mc-7);
+  font-size: 15px;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 300;
+  font-style: light;
+  text-decoration: none;
+}
+
+
+.about-img {
+  border-radius: 30px;
+  background-image:
+    linear-gradient(to top, #75747425 20%, #0000002d 70%), url("/site/images/site-content/Josh_Hill.webp");
+  height: 60vh;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+}
+
+.h1-n {
+  color: var(--mc-4);
+  font-size: var(--h1);
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 114.3;
+}
+
+.h1-nd {
+  color: var(--mc-3);
+  font-size: var(--h1);
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 114.3;
+}
+
+.h1-b {
+  color: var(--sc-2);
+  font-size: var(--h1);
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: bold;
+  font-variation-settings: "wdth" 114.3;
+}
+
+.h1-c {
+  color: var(--sc-7);
+  font-size: var(--h1);
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: bold;
+  font-variation-settings: "wdth" 119.5;
+}
+
+.h1-l {
+  color: var(--sc-4);
+  font-size: var(--h2);
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: light;
+  font-variation-settings: "wdth" 120.3;
+}
+
+.h1-s {
+  color: var(--lg-2);
+  font-size: var(--h2);
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: light;
+  font-variation-settings: "wdth" 120.3;
+}
+
+
+.body-main {
+  overflow-x: hidden !important;
+  margin: none;
+  padding: 0;
+  max-width: 100vw;
+  font-size: var(--p);
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 400;
+  background-image: var(--bgcl-body);
+
+}
+
+.h1-add {
+  top: 15px;
+  text-align: center;
+  position: relative;
+  margin: auto;
+  color: var(--mc-3);
+  font-size: 60px;
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 114.3;
+}
+
+.h1-sm {
+  top: 15px;
+  text-align: center;
+  position: relative;
+  margin: auto;
+  color: var(--mc-3);
+  font-size: 42px;
+  font-family: 'Ubuntu', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 114.3;
+}
+
+.section-block {
+  padding: 35px;
+  min-height: 100vh;
+}
+
+.icon-tech {
+  height: 60px;
+}
+
+.nav-style {
+  z-index: 999;
+  background-color: var(--bg-6) !important;
+}
+
+.nav-style a {
+  color: var(--lg-2) !important;
+}
+
+.navbar .navbar-toggler:focus,
+.navbar-toggler-icon,
+.custom-toggler.navbar-toggler {
+  color: var(--bg-2) !important;
+  border-color: var(--bg-2) !important;
+}
+
+
+@media only screen and (max-width: 1024px) and (orientation: portrait) {
+  .body-main {
+    overflow-x: hidden;
+    background-image: var(--bgc2-body);
+    max-width: 100vw;
+  }
+
+}
+
+@media only screen and (max-width: 1024px) and (orientation: landscape) {}
+
+
+/* cookie notice. 998 keeps it above the page and footer, and just under the nav (999) */
+.cookies {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 998;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 20px;
+  padding: 10px 20px;
+  color: var(--bg-1);
+  background-color: var(--lg-7);
+  border-top: 2px solid var(--mc-4);
+}
+
+.cookies p {
+  margin: 0;
+  max-width: 800px;
+}
+
+.cookies a {
+  color: var(--sc-3);
+}
+
+.cookie-settings {
+  background: none;
+  border: none;
+  padding: 0 0 15px;
+  text-decoration: underline;
+}
+
+.btn-cookie {
+  background-color: var(--mc-4);
+  margin: 5px;
+  padding: .5rem 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: var(--p);
+  color: var(--text-color);
+  font-family: var(--font-family-header);
+  letter-spacing: 2px;
+  font-weight: var(--font-weights-norm);
+  background-size: 200% auto;
+  border: 2px solid var(--mc-3);
+  border-radius: 6px;
+}
+
+.btn-cookie:hover {
+  background-color: var(--mc-3);
+  border: 2px solid var(--mc-4);
+}
