@@ -1,0 +1,21 @@
+# Silk Thread Dev
+
+> Silk Thread Development LLC is a small web development, AI consulting and business automation company in Greenville, North Carolina, run by Josh Hill. It works with small businesses in Greenville and Pitt County.
+
+## Services
+
+- [Website design and development](https://silkthreaddev.com/site/developer-service/web-development.html): custom, mobile-friendly websites for small businesses, starting at $300
+- [AI for small business](https://silkthreaddev.com/site/developer-service/ai-integration.html): AI consulting, setup of tools like Claude, and hands-on training, starting at $400
+- [Business apps and automation](https://silkthreaddev.com/site/developer-service/business-application-and-automation.html): custom apps and automated workflows, starting at $2000
+- [Managed web hosting](https://silkthreaddev.com/site/developer-service/web-hosting.html): hosting with SSL and Cloudflare security, from $45 a month
+
+## Questions
+
+- [Questions and answers](https://silkthreaddev.com/site/faq.html): website costs, what an AI consultant does, automation and hosting
+
+## Contact
+
+- [Request a quote](https://silkthreaddev.com/site/contact/services.html)
+- [Contact form](https://silkthreaddev.com/site/contact/contact.html)
+- Email: hello@silkthreaddev.com
+- [About Josh Hill](https://silkthreaddev.com/about.html)

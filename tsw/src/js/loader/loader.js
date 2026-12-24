@@ -1,7 +1,0 @@
-
-export class pageLoader {
-
-	constructor() {
-
-	}
-}
