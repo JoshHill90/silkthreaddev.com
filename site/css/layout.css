@@ -53,11 +53,20 @@
 	background-size: contain;
 }
 
+#index1 { min-height: 0; padding-bottom: 60px; }
+
+/* Recent work: a solid panel so the bubbles pass behind the text */
 #index1 .bottom-box {
 	position: relative;
+	z-index: 1;
 	left: 0;
 	bottom: 0;
-	padding: 40px 15px;
+	max-width: 760px;
+	width: calc(100% - 30px);
+	margin: 40px auto 0;
+	padding: 35px 25px;
+	border-radius: 30px;
+	background: var(--mc-7);
 }
 
 .index-body { padding: 70px 25px 40px; }
