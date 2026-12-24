@@ -1,4 +1,5 @@
-// The site menu, kept in one place. Each page has an empty <nav id="site-nav"> with this script right after it.
+// The site menu, kept in one place. Each page has a <nav id="site-nav"> with plain backup links and this script right after it;
+// the script swaps the backup for the full menu, so the page never shows an empty bar if the script fails to load.
 // Members Portal is left out: client. and owner.silkthreaddev.com have no DNS record. Add it back here when they do.
 (function () {
 	const services = [
