@@ -19,7 +19,7 @@
 	const link = ([href, text]) => isHere(href)
 		? `<a class="nav-link active" aria-current="page" href="${href}">${text}</a>`
 		: `<a class="nav-link" href="${href}">${text}</a>`
-	const onService = services.some(([href]) => href === here)
+	const onService = here === '/site/services.html' || services.some(([href]) => href === here)
 
 	document.getElementById('site-nav').innerHTML = `
 		<div class="container">
@@ -36,6 +36,8 @@
 						<a class="nav-link dropdown-toggle${onService ? ' active' : ''}" data-bs-toggle="dropdown" href="#"
 							role="button" aria-expanded="false">Services</a>
 						<ul class="dropdown-menu">
+							<li><a class="dropdown-item${here === '/site/services.html' ? ' active" aria-current="page' : ''}" href="/site/services.html">All services and how it works</a></li>
+							<li><hr class="dropdown-divider"></li>
 							${services.map(([href, text]) => `<li><a class="dropdown-item${href === here ? ' active" aria-current="page' : ''}" href="${href}">${text}</a></li>`).join('')}
 						</ul>
 					</div>

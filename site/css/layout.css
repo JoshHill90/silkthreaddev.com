@@ -190,3 +190,6 @@
 @media (prefers-reduced-motion: reduce) {
 	.up-slide, .left-slide, .right-slide { transform: none; transition: none; }
 }
+
+/* the menu highlights the current page in the brand color, not Bootstrap blue */
+.nav-style .dropdown-item.active, .nav-style .dropdown-item:active { background-color: var(--sc-4); color: #fff !important; }
