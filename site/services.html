@@ -38,6 +38,7 @@
 		integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
 	<link rel="stylesheet" href="/site/css/layout.css?v=8">
+	<link rel="stylesheet" href="/site/css/process.css?v=1">
 
 	<title>Services and How It Works | Silk Thread Dev</title>
 </head>
@@ -65,46 +66,101 @@
 				<h2 class="h1-b text-center mb-4">
 					How a project goes
 				</h2>
-				<div class="row text-center mt-4 justify-content-center">
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">1</div>
-						<h3 class="h1-l">Free consultation</h3>
-						<p class="p-p mb-0">A free 20-minute call. Tell me about your business and what eats up your week. No tech knowledge needed.</p>
-					</div>
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">2</div>
-						<h3 class="h1-l">Plan what you need</h3>
-						<p class="p-p mb-0">I work out what will actually help: a website, an AI setup, an automation, or a mix. You get a written plan and a price before any work starts.</p>
-					</div>
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">3</div>
-						<h3 class="h1-l">Build</h3>
-						<p class="p-p mb-0">I build it, and you can watch the progress and leave feedback right on the work as it happens.</p>
-					</div>
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">4</div>
-						<h3 class="h1-l">Test</h3>
-						<p class="p-p mb-0">I check it on phones, tablets and computers, make sure forms and emails actually arrive, and fix what I find.</p>
-					</div>
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">5</div>
-						<h3 class="h1-l">Review together</h3>
-						<p class="p-p mb-0">We go through it side by side. If something isn't right, it goes back to build and test, and we review again until it is.</p>
-					</div>
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">6</div>
-						<h3 class="h1-l">Launch</h3>
-						<p class="p-p mb-0">I put it live and show you and your team how to use it.</p>
-					</div>
-					<div class="col-12 col-md-6 col-xl-4 mb-4">
-						<div class="step-number">7</div>
-						<h3 class="h1-l">Keep improving</h3>
-						<p class="p-p mb-0">After launch we check in. When you want a change or something new, it goes through the same build, test and review steps.</p>
-					</div>
+				<p class="p-p text-center process-hint">Hover over a step, or tap it on your phone, to see what happens.</p>
+				<ol class="process-track">
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-consult">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">1</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Free consultation</span>
+							</button>
+							<div class="step-panel" id="step-consult">
+								<h3 class="h1-l">Free consultation</h3>
+								<ul><li class="p-p">A free 20-minute call.</li><li class="p-p">Tell me about your business and what eats up your week.</li><li class="p-p">No tech knowledge needed, and no pressure to sign up.</li></ul>
+							</div>
+						</li>
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-plan">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">2</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Plan what you need</span>
+							</button>
+							<div class="step-panel" id="step-plan">
+								<h3 class="h1-l">Plan what you need</h3>
+								<ul><li class="p-p">I work out what will actually help: a website, AI setup, automation or a mix.</li><li class="p-p">You get a written plan and a price.</li><li class="p-p">Nothing starts until you say yes.</li></ul>
+							</div>
+						</li>
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-loop">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">↻</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Build, test, review</span>
+							</button>
+							<div class="step-panel" id="step-loop">
+								<h3 class="h1-l">Build, test, review</h3>
+								<ul><li class="p-p">This part is a loop, not a single step.</li><li class="p-p">It repeats until it's right.</li><li class="p-p"><a class="footer-link p-p" href="#build-loop">See the build loop below</a></li></ul>
+							</div>
+						</li>
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-launch">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">4</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Launch</span>
+							</button>
+							<div class="step-panel" id="step-launch">
+								<h3 class="h1-l">Launch</h3>
+								<ul><li class="p-p">I put it live.</li><li class="p-p">I show you and your team how to use it.</li><li class="p-p">I can host and maintain it for you if you'd like.</li></ul>
+							</div>
+						</li>
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-improve">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">5</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Keep improving</span>
+							</button>
+							<div class="step-panel" id="step-improve">
+								<h3 class="h1-l">Keep improving</h3>
+								<ul><li class="p-p">We check in after launch.</li><li class="p-p">Want a change or something new? It goes through the same build loop.</li><li class="p-p">Your site keeps up as your business grows.</li></ul>
+							</div>
+						</li>
+				</ol>
+
+				<div class="process-loop" id="build-loop">
+					<h3 class="h1-b text-center mb-2">The build loop</h3>
+					<p class="p-p text-center mb-0">Build, test and review repeat until it's right. After launch, every change goes around the same loop.</p>
+					<ol class="process-track loop-track">
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-build">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">3a</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Build</span>
+							</button>
+							<div class="step-panel" id="step-build">
+								<h3 class="h1-l">Build</h3>
+								<ul><li class="p-p">I build it in stages.</li><li class="p-p">You can watch progress and leave feedback right on the work.</li></ul>
+							</div>
+						</li>
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-test">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">3b</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Test</span>
+							</button>
+							<div class="step-panel" id="step-test">
+								<h3 class="h1-l">Test</h3>
+								<ul><li class="p-p">I check it on phones, tablets and computers.</li><li class="p-p">I make sure forms and emails actually arrive, and fix what I find.</li></ul>
+							</div>
+						</li>
+						<li class="process-step">
+							<button class="step-toggle" type="button" aria-expanded="false" aria-controls="step-review">
+								<span class="cube-wrap" aria-hidden="true"><span class="cube"><span class="face front">3c</span><span class="face back"></span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></span></span>
+								<span class="step-name">Review</span>
+							</button>
+							<div class="step-panel" id="step-review">
+								<h3 class="h1-l">Review together</h3>
+								<ul><li class="p-p">We go through it side by side.</li><li class="p-p">Anything not right goes back to Build, and around we go.</li></ul>
+							</div>
+						</li>
+					</ol>
+					<svg class="loop-return" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+						<path d="M520 4 C 520 58, 80 58, 80 10" />
+						<polygon points="72,14 80,0 88,14" />
+					</svg>
+					<p class="p-p loop-note">Not right yet? Back to Build.</p>
 				</div>
-				<p class="p-p text-center mb-0">
-					Steps 3 to 5 repeat until it's right: build, test, review. After launch, every change goes through the same loop.
-				</p>
 			</div>
 
 			<div class="index-body even mt-4">
@@ -226,6 +282,7 @@
 
 	<script src="/site/js/animationScroll.js?v=2"></script>
 	<script src="/site/js/cookieBannerAuto.js?v=4"></script>
+	<script src="/site/js/process.js?v=1"></script>
 </body>
 
 </html>

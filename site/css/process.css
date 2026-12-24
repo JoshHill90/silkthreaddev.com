@@ -1,0 +1,195 @@
+/* Services page: the project steps as 3D cubes on a flowing line. Hover, tap or tab to a cube to open its card. */
+.process-hint { margin-bottom: 0; }
+
+.process-track {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 30px 0 0;
+	padding: 0;
+	list-style: none;
+}
+/* the thin line behind the cubes, with dashes drifting toward the next step */
+.process-track::before {
+	content: "";
+	position: absolute;
+	top: 40px;
+	left: 10%;
+	right: 10%;
+	height: 3px;
+	background: repeating-linear-gradient(90deg, var(--sc-4) 0 12px, transparent 12px 24px);
+	background-size: 24px 3px;
+	opacity: 0.55;
+	animation: process-flow 1.4s linear infinite;
+}
+@keyframes process-flow { to { background-position: 24px 0; } }
+@keyframes process-flow-down { to { background-position: 0 24px; } }
+
+.process-step {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.step-toggle {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+.step-name {
+	font-family: 'Ubuntu', sans-serif;
+	font-size: 1.1rem;
+	color: var(--sc-4);
+	text-align: center;
+}
+
+/* the cube */
+.cube-wrap { position: relative; width: 80px; height: 80px; perspective: 500px; }
+.cube-wrap::after {
+	content: "";
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: -8px;
+	height: 10px;
+	border-radius: 50%;
+	background: rgba(40, 56, 58, 0.18);
+	filter: blur(3px);
+}
+.cube {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	width: 56px;
+	height: 56px;
+	transform-style: preserve-3d;
+	transform: rotateX(-22deg) rotateY(-35deg);
+	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.face {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 8px;
+	color: #fff;
+	font-family: 'Ubuntu', sans-serif;
+	font-size: 22px;
+}
+.face.front, .face.back { background: var(--sc-4); }
+.face.front { transform: translateZ(28px); }
+.face.back { transform: rotateY(180deg) translateZ(28px); }
+.face.right, .face.left { background: #8c78c6; }
+.face.right { transform: rotateY(90deg) translateZ(28px); }
+.face.left { transform: rotateY(-90deg) translateZ(28px); }
+.face.top { background: var(--mc-4); transform: rotateX(90deg) translateZ(28px); }
+.face.bottom { background: var(--mc-3); transform: rotateX(-90deg) translateZ(28px); }
+
+.process-step:hover .cube,
+.process-step.open .cube,
+.step-toggle:focus-visible .cube { transform: rotateX(-30deg) rotateY(-12deg) translateY(-10px); }
+.step-toggle:focus-visible { outline: none; }
+.step-toggle:focus-visible .step-name { text-decoration: underline; }
+
+/* the card that opens under a cube */
+.step-panel {
+	position: absolute;
+	top: 150px;
+	left: 50%;
+	z-index: 5;
+	width: 270px;
+	padding: 16px 18px;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+	text-align: left;
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, 8px);
+	transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.process-step:first-child .step-panel { left: 0; transform: translate(0, 8px); }
+.process-step:last-child .step-panel { left: auto; right: 0; transform: translate(0, 8px); }
+.process-step:hover .step-panel,
+.process-step.open .step-panel,
+.step-toggle:focus-visible + .step-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.process-step:first-child:hover .step-panel, .process-step:first-child.open .step-panel,
+.process-step:first-child .step-toggle:focus-visible + .step-panel,
+.process-step:last-child:hover .step-panel, .process-step:last-child.open .step-panel,
+.process-step:last-child .step-toggle:focus-visible + .step-panel { transform: translate(0, 0); }
+.step-panel h3 { margin-bottom: 8px; }
+.step-panel ul { margin: 0; padding-left: 18px; }
+.step-panel li { margin-bottom: 4px; }
+
+/* the build loop, in its own box */
+.process-loop {
+	margin-top: 60px;
+	padding: 30px 20px 20px;
+	border-radius: 24px;
+	background: var(--mc-7);
+}
+.loop-track { margin-top: 10px; }
+.loop-return { display: block; width: 70%; height: 60px; margin: 0 auto; overflow: visible; }
+.loop-return path {
+	fill: none;
+	stroke: var(--sc-4);
+	stroke-width: 3;
+	stroke-dasharray: 12 12;
+	opacity: 0.55;
+	animation: loop-flow 1.4s linear infinite;
+}
+.loop-return polygon { fill: var(--sc-4); opacity: 0.7; }
+@keyframes loop-flow { to { stroke-dashoffset: -24; } }
+.loop-note { margin: 0; text-align: center; }
+
+/* phones and small tablets: the steps stack, the line runs down the left, cards open in place */
+@media (max-width: 767px) {
+	.process-track { flex-direction: column; gap: 18px; }
+	.process-track::before {
+		top: 40px;
+		bottom: 40px;
+		left: 39px;
+		right: auto;
+		width: 3px;
+		height: auto;
+		background: repeating-linear-gradient(180deg, var(--sc-4) 0 12px, transparent 12px 24px);
+		background-size: 3px 24px;
+		animation-name: process-flow-down;
+	}
+	.process-step { align-items: stretch; }
+	.step-toggle { flex-direction: row; gap: 16px; }
+	.step-name { text-align: left; }
+	.step-panel,
+	.process-step:first-child .step-panel,
+	.process-step:last-child .step-panel {
+		position: static;
+		display: none;
+		width: auto;
+		margin: 10px 0 0 96px;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+	.process-step .step-panel { transform: none !important; }
+	.process-step.open .step-panel, .step-toggle:focus-visible + .step-panel { display: block; }
+	.process-step:hover .step-panel { display: none; }
+	.process-step.open:hover .step-panel { display: block; }
+	.loop-return { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.process-track::before, .loop-return path { animation: none; }
+	.cube, .step-panel { transition: none; }
+}
