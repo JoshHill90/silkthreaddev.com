@@ -193,3 +193,7 @@
 
 /* the menu highlights the current page in the brand color, not Bootstrap blue */
 .nav-style .dropdown-item.active, .nav-style .dropdown-item:active { background-color: var(--sc-4); color: #fff !important; }
+
+/* blog posts: a readable line length */
+.blog-post { max-width: 820px; margin-left: auto; margin-right: auto; }
+.blog-post .h1-l { font-size: 1.3rem; }
