@@ -10,12 +10,14 @@
 	]
 	const pages = [
 		['/site/work.html', 'Work'],
+		['/site/blog/', 'Blog'],
 		['/about.html', 'About'],
 		['/site/contact/contact.html', 'Contact'],
 	]
 	const here = location.pathname.replace(/index\.html$/, '')
 	// the quote form and thank-you page live under /site/contact/, so they light up Contact too
-	const isHere = href => href === '/site/contact/contact.html' ? here.startsWith('/site/contact/') : here === href
+	const isHere = href => href === '/site/contact/contact.html' ? here.startsWith('/site/contact/')
+		: href === '/site/blog/' ? here.startsWith('/site/blog/') : here === href
 	const link = ([href, text]) => isHere(href)
 		? `<a class="nav-link active" aria-current="page" href="${href}">${text}</a>`
 		: `<a class="nav-link" href="${href}">${text}</a>`
