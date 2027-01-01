@@ -45,6 +45,7 @@
 					</div>
 					${pages.map(link).join('')}
 				</div>
+				<a class="nav-link nav-phone ms-lg-auto" href="tel:+12523782468">(252) 378-2468</a>
 			</div>
 		</div>`
 })()

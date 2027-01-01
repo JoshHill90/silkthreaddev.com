@@ -198,3 +198,10 @@
 .blog-post { max-width: 820px; margin-left: auto; margin-right: auto; }
 .blog-post .h1-l { font-size: 1.3rem; }
 .blog-hero { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto 28px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+
+/* phone number at the right end of the menu */
+.nav-style .nav-phone { font-weight: 600; white-space: nowrap; }
+
+/* homepage contact form */
+.home-contact { max-width: 820px; margin: 50px auto 30px; padding: 35px 25px; border-radius: 30px; background: var(--mc-7); }
+.home-contact label { margin-bottom: 4px; }
