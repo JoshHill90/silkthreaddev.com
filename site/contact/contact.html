@@ -39,7 +39,7 @@
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
 		integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
-	<link rel="stylesheet" href="/site/css/layout.css?v=10">
+	<link rel="stylesheet" href="/site/css/layout.css?v=11">
 
 	<title>Contact | Silk Thread Dev</title>
 </head>
@@ -49,7 +49,7 @@
 	<nav class="navbar navbar-expand-lg sticky-top nav-style" id="site-nav">
 		<div class="container d-flex flex-wrap align-items-center"><a class="navbar-brand" href="/">Silk Thread Dev</a> <a class="nav-link" href="/">Home</a> <a class="nav-link" href="/site/services.html">Services</a> <a class="nav-link" href="/site/work.html">Work</a> <a class="nav-link" href="/about.html">About</a> <a class="nav-link" href="/site/contact/contact.html">Contact</a></div>
 	</nav>
-	<script src="/site/js/nav.js?v=3"></script>
+	<script src="/site/js/nav.js?v=4"></script>
 
 	<div class="container">
 
@@ -94,7 +94,7 @@
 					<h1 class="h1-n">Contact Form</h1>
 				</div>
 				<div class="col-12">
-					<form class="form-group">
+					<form class="form-group site-contact-form">
 						<input type="text" required name="FormFor" hidden value="Main site contact" class="form-control"
 							id="FormFor">
 						<!-- filled from ?utm_campaign= in the link, so the email to you shows where they came from -->
@@ -206,6 +206,8 @@
 							Get Started
 						</button>
 						<p class="p-p mt-4"><a class="footer-link p-p" href="mailto:hello@silkthreaddev.com">hello@silkthreaddev.com</a></p>
+						<p class="p-p"><a class="footer-link p-p" href="tel:+12523782468">(252) 378-2468</a></p>
+						<p class="p-p"><a class="footer-link p-p" href="https://www.facebook.com/profile.php?id=61598357121708" target="_blank" rel="noopener">Silk Thread Dev on Facebook</a></p>
 
 					</div>
 
@@ -241,84 +243,7 @@
 
 
 	<script src="/site/js/turnstile.js?v=2"></script>
-	<script>
-		const baseURL = "https://worker.silkthreaddev.com/"
-		const phoneNumbers = document.querySelectorAll('.phoneTag')
-		const form = document.querySelector('form')
-		const loader = document.getElementById("loading")
-		// 555-555-5555 as you type; a hyphen is only added once a digit follows it, so backspace works
-		const formatPhone = (value) => {
-			const d = value.replace(/\D/g, '').replace(/^1(?=\d{10})/, '').slice(0, 10);
-			return [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join('-');
-		}
-		// Links in emails and ads can fill in the form, for example
-		// /site/contact/contact.html?topic=free-call&utm_source=reach&utm_medium=email&utm_campaign=stopped-early
-		// Only the topics listed here are used, so a link can't put any other words in the form.
-		const TOPICS = {
-			'free-call': {
-				subject: 'Free 20-minute call',
-				details: "Hi Josh, I'd like to set up my free 20-minute call.\n\nWhat I'd like help with: \n\nGood days and times for me: "
-			}
-		}
-		const params = new URLSearchParams(window.location.search)
-		const topic = TOPICS[params.get('topic')]
-		if (topic) {
-			const subject = document.getElementById('subject')
-			const details = document.getElementById('details')
-			if (!subject.value) subject.value = topic.subject
-			if (!details.value) details.value = topic.details
-		}
-		const campaign = (params.get('utm_campaign') || '').replace(/[^\w-]/g, '').slice(0, 60)
-		document.getElementById('campaign').value = campaign
-
-		phoneNumbers.forEach((field) => {
-			field.addEventListener('input', () => { field.value = formatPhone(field.value); });
-		})
-
-
-		form.addEventListener('submit', async (event) => {
-			event.preventDefault()
-			const formBtn = document.getElementById('formBtn');
-			formBtn.disabled = true;
-			const turnstile = await botCheck.getToken();
-			if (botCheck.on && !turnstile) {
-				formBtn.disabled = false;
-				alert(botCheck.message);
-				return;
-			}
-			form.hidden = true;
-
-			// Fetch the form data
-			const formData = new FormData(form);
-			loader.hidden = false
-			// Convert form data to JSON object
-			const data = {};
-			formData.forEach((value, key) => {
-				data[key] = value;
-			});
-			if (botCheck.on) data.turnstile = turnstile;
-			fetch(`${baseURL}api/v1/dynamic-form/`, {
-				method: 'POST',
-				body: JSON.stringify(data),
-				headers: {
-					'Content-Type': 'application/json'
-				}
-			})
-				.then((res) => {
-					if (!res.ok) throw new Error(`Form returned ${res.status}`);
-					window.location.href = "/site/contact/thanks.html";
-				})
-				.catch((error) => {
-					console.error(error);
-					loader.hidden = true;
-					form.hidden = false;
-					formBtn.disabled = false;
-					alert("Sorry, that didn't go through. Your answers are still here, so please try again, or email hello@silkthreaddev.com.");
-				});
-
-		});
-
-	</script>
+	<script src="/site/js/contactForm.js?v=1"></script>
 	<script src="/site/js/cookieBannerAuto.js?v=4"></script>
 </body>
 

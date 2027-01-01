@@ -39,7 +39,7 @@
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" defer rel="stylesheet"
 		integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
-	<link rel="stylesheet" href="/site/css/layout.css?v=10">
+	<link rel="stylesheet" href="/site/css/layout.css?v=11">
 
 	<script type="application/ld+json">
 {
@@ -66,6 +66,10 @@
       },
       "image": "https://silkthreaddev.com/site/images/Silk_Thread_Dev.png",
       "email": "hello@silkthreaddev.com",
+      "telephone": "+1-252-378-2468",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61598357121708"
+      ],
       "foundingDate": "2022",
       "priceRange": "$45 - $2000+",
       "founder": {
@@ -268,7 +272,7 @@
 	<nav class="navbar navbar-expand-lg sticky-top nav-style" id="site-nav">
 		<div class="container d-flex flex-wrap align-items-center"><a class="navbar-brand" href="/">Silk Thread Dev</a> <a class="nav-link" href="/">Home</a> <a class="nav-link" href="/site/services.html">Services</a> <a class="nav-link" href="/site/work.html">Work</a> <a class="nav-link" href="/about.html">About</a> <a class="nav-link" href="/site/contact/contact.html">Contact</a></div>
 	</nav>
-	<script src="/site/js/nav.js?v=3"></script>
+	<script src="/site/js/nav.js?v=4"></script>
 
 	<div class="container-fluid main-con">
 		<div id="index1">
@@ -576,6 +580,47 @@
 				<div class="text-center mb-4">
 					<button class="btn-cust-2" onclick="window.location.href='/site/contact/services.html'">Get a Quote</button>
 				</div>
+
+				<div class="home-contact" id="contact">
+					<h2 class="h1-b text-center mb-2">Tell me what you need</h2>
+					<p class="p-p text-center mb-4">I'll get back to you within 24 hours. Rather talk? Call <a class="footer-link p-p" href="tel:+12523782468">(252) 378-2468</a>.</p>
+					<form class="form-group site-contact-form">
+						<input type="hidden" name="FormFor" value="Homepage contact">
+						<input type="hidden" name="campaign" value="">
+						<div class="row g-3">
+							<div class="col-12 col-md-4">
+								<label class="p-p" for="home-name">Name</label>
+								<input type="text" required name="name" class="form-control" id="home-name" autocomplete="name">
+							</div>
+							<div class="col-12 col-md-4">
+								<label class="p-p" for="home-phone">Phone</label>
+								<input type="tel" required maxlength="12" name="phone" class="phoneTag form-control" id="home-phone" autocomplete="tel">
+							</div>
+							<div class="col-12 col-md-4">
+								<label class="p-p" for="home-email">Email</label>
+								<input type="email" required maxlength="255" name="email" class="form-control" id="home-email" autocomplete="email">
+							</div>
+							<div class="col-12">
+								<label class="p-p" for="home-subject">What's it about?</label>
+								<input type="text" required maxlength="255" name="subject" class="form-control" id="home-subject" placeholder="A new website, AI setup, automating something...">
+							</div>
+							<div class="col-12">
+								<label class="p-p" for="home-details">Details</label>
+								<textarea class="form-control" required name="details" id="home-details" rows="4"></textarea>
+							</div>
+							<div class="col-12">
+								<div class="form-check">
+									<input class="form-check-input" type="checkbox" name="subscribe" value="yes" id="home-subscribe">
+									<label class="form-check-label p-p" for="home-subscribe">Send me occasional updates and offers by email</label>
+								</div>
+							</div>
+							<div class="col-12 d-flex justify-content-center" id="botCheck"></div>
+							<div class="col-12 text-center">
+								<button type="submit" class="btn-cust-2">Send</button>
+							</div>
+						</div>
+					</form>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -610,6 +655,8 @@
 							Get Started
 						</button>
 						<p class="p-p mt-4"><a class="footer-link p-p" href="mailto:hello@silkthreaddev.com">hello@silkthreaddev.com</a></p>
+						<p class="p-p"><a class="footer-link p-p" href="tel:+12523782468">(252) 378-2468</a></p>
+						<p class="p-p"><a class="footer-link p-p" href="https://www.facebook.com/profile.php?id=61598357121708" target="_blank" rel="noopener">Silk Thread Dev on Facebook</a></p>
 
 					</div>
 
@@ -645,6 +692,8 @@
 
 	<script src="/site/js/animationScroll.js?v=2"></script>
 	<script src="/site/js/index.js?v=2"></script>
+	<script src="/site/js/turnstile.js?v=2"></script>
+	<script src="/site/js/contactForm.js?v=1"></script>
 	<script src="/site/js/cookieBannerAuto.js?v=4"></script>
 </body>
 
